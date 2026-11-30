@@ -29,6 +29,9 @@ packages/
 
 # Generated files
 Generated Files/
+XamlMetaDataProvider.idl
+XamlMetaDataProvider.h
+XamlMetaDataProvider.cpp
 *.g.h
 *.g.cpp
 *.xaml.g.h

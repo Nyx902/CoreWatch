@@ -239,10 +239,20 @@
 
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
+  <PropertyGroup>
+    <MarkupCompilePass1DependsOn>
+      ResolveReferences;
+      $(MarkupCompilePass1DependsOn)
+    </MarkupCompilePass1DependsOn>
+    <MarkupCompilePass2DependsOn>
+      ResolveReferences;
+      ComputeReferenceCLInput;
+      $(MarkupCompilePass2DependsOn)
+    </MarkupCompilePass2DependsOn>
+  </PropertyGroup>
+  <Target Name="RunXamlPass1BeforeMidl" BeforeTargets="_Midl;Midl" DependsOnTargets="MarkupCompilePass1" />
   <Target Name="RunXamlPass2BeforeCompile" BeforeTargets="ClCompile" DependsOnTargets="MarkupCompilePass2">
     <ItemGroup>
-      <_CoreWatchXamlCpp Include="$(IntDir)MainWindow.xaml.g.hpp" />
-      <_CoreWatchXamlCpp Include="$(IntDir)Views\*.xaml.g.hpp" />
       <_CoreWatchXamlCpp Include="$(IntDir)XamlTypeInfo.g.cpp" />
       <_CoreWatchXamlCpp Include="$(IntDir)XamlTypeInfo.Impl.g.cpp" />
       <_CoreWatchXamlCpp Remove="@(ClCompile)" />
